@@ -637,3 +637,27 @@ section[id] { scroll-margin-top: 80px; }
 .formats .primary { background: #111315; color: #fff; }
 .formats .primary:hover, .formats .outline:hover { background: #303639; color: #fff; border-color: #303639; }
 .formats .primary:focus-visible { outline-color: #111315; }
+
+/* Фото программы целиком, без увеличения и обрезки. */
+.program-panel.module > img,
+.program-panel.module figure { margin-inline: auto; }
+.program-panel.module img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(65vh, 560px);
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+/* Три тарифа на широком экране, по одной карточке на телефоне. */
+.formats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.format-card { padding: clamp(22px, 2.3vw, 34px); }
+.format-top h3 { font-size: clamp(2rem, 2.8vw, 2.75rem); }
+.format-price { font-size: clamp(2.7rem, 3.7vw, 3.75rem); white-space: nowrap; }
+.format-card .button { margin-top: 12px; }
+@media (max-width: 1000px) {
+  .formats-grid { grid-template-columns: 1fr; }
+  .format-top h3 { font-size: clamp(2rem, 6vw, 3rem); }
+}
